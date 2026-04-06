@@ -1,1 +1,127 @@
 @import "tailwindcss";
+
+:root {
+  --background: #06060C;
+  --foreground: #E8E8F0;
+  --silver: #C0C0D0;
+  --silver-light: #E0E0F0;
+  --silver-dark: #707088;
+  --bg-secondary: #0E0E18;
+  --bg-card: #14142A;
+  --text-secondary: #8888A0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-silver: var(--silver);
+  --color-silver-light: var(--silver-light);
+  --color-silver-dark: var(--silver-dark);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-text-secondary: var(--text-secondary);
+  --font-display: var(--font-shippori);
+  --font-body: var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Shimmer animation — silver variant */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--foreground) 0%,
+    var(--foreground) 35%,
+    var(--silver-light) 45%,
+    var(--silver) 50%,
+    var(--silver-light) 55%,
+    var(--foreground) 65%,
+    var(--foreground) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+/* Noise/grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -3%;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  animation: grain 0.5s steps(4) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 2%); }
+  50% { transform: translate(2%, -2%); }
+  75% { transform: translate(-1%, -1%); }
+}
+
+/* Vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(6, 6, 12, 0.4) 80%,
+    rgba(6, 6, 12, 0.8) 100%
+  );
+}
+
+/* Input focus glow — silver variant */
+@keyframes glow-border {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(192, 192, 208, 0),
+                0 0 0 0 rgba(192, 192, 208, 0);
+  }
+  50% {
+    box-shadow: 0 0 8px 2px rgba(192, 192, 208, 0.15),
+                0 0 20px 4px rgba(192, 192, 208, 0.05);
+  }
+}
+
+.input-focus-glow:focus {
+  border-color: rgba(192, 192, 208, 0.5);
+  animation: glow-border 2s ease-in-out infinite;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--silver);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
