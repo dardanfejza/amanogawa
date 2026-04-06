@@ -59,6 +59,16 @@ body {
   animation: shimmer 4s ease-in-out infinite;
 }
 
+/* Text glow — silver variant */
+.text-glow {
+  text-shadow: 0 0 0 transparent;
+  transition: text-shadow 0.3s ease;
+}
+
+.text-glow:hover {
+  text-shadow: 0 0 20px rgba(192, 192, 208, 0.3);
+}
+
 /* Noise/grain overlay */
 body::before {
   content: "";
