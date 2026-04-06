@@ -58,7 +58,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. A soft silver radial glow follows the cursor across the viewport; this effect is absent on touch devices
   3. 20-30 slowly drifting ambient orbs are visible in silver/white tones against the dark background with seeded, reproducible positions
   4. All ambient effects (constellation lines, spotlight, orbs) visually harmonize with the silver/white palette — no gold or off-palette colors
-**Plans**: TBD
+**Plans**: 1 plan
+Plans:
+- [ ] 03-01-PLAN.md — Audit and verify all three ambient components against AMBI-01 to AMBI-04
 **UI hint**: yes
 
 ### Phase 4: Hero Section
@@ -130,7 +132,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 |-------|----------------|--------|-----------|
 | 1. Foundation & Design System | 0/TBD | Not started | - |
 | 2. Generative Starfield | 0/TBD | Not started | - |
-| 3. Ambient Visual Layers | 0/TBD | Not started | - |
+| 3. Ambient Visual Layers | 0/1 | Not started | - |
 | 4. Hero Section | 0/TBD | Not started | - |
 | 5. Definition Section | 0/TBD | Not started | - |
 | 6. Language System | 0/TBD | Not started | - |
