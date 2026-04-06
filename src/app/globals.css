@@ -117,11 +117,70 @@ body::after {
   outline-offset: 2px;
 }
 
+/* Nebula glow — subtle radial gradient along the Milky Way band diagonal */
+.nebula-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 80% 40% at 30% 70%,
+      rgba(192, 192, 220, 0.03) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 80% 40% at 70% 30%,
+      rgba(192, 192, 220, 0.03) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 30% at 50% 50%,
+      rgba(200, 200, 230, 0.02) 0%,
+      transparent 60%
+    );
+}
+
+/* Float animation — slow sine-wave drift for particle orbs */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-30px) translateX(12px);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+}
+
+/* Scroll indicator bounce */
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .nebula-glow {
+    opacity: 0.5;
   }
 }
