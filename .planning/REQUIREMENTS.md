@@ -36,7 +36,7 @@
 
 - [ ] **DEFN-01**: Dictionary-style layout: word "a·ma·no·ga·wa", pronunciation /amanogawa/, part of speech
 - [ ] **DEFN-02**: Letter-by-letter title reveal with spring stagger animation, then shimmer state
-- [ ] **DEFN-03**: Poetic definition text capturing the Tanabata/river-of-heaven mythology
+- [ ] **DEFN-03**: Poetic definition text capturing the Tanabaka/river-of-heaven mythology
 - [ ] **DEFN-04**: Typewriter effect on definition text (first view only, English only)
 - [ ] **DEFN-05**: Origin/etymology line — Tanabata myth (Orihime/Vega, Hikoboshi/Altair) with visual separator
 - [ ] **DEFN-06**: AnimatePresence transitions when switching languages
@@ -100,51 +100,51 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUN-01 | — | Pending |
-| FOUN-02 | — | Pending |
-| FOUN-03 | — | Pending |
-| FOUN-04 | — | Pending |
-| FOUN-05 | — | Pending |
-| FOUN-06 | — | Pending |
-| HERO-01 | — | Pending |
-| HERO-02 | — | Pending |
-| HERO-03 | — | Pending |
-| HERO-04 | — | Pending |
-| HERO-05 | — | Pending |
-| HERO-06 | — | Pending |
-| HERO-07 | — | Pending |
-| AMBI-01 | — | Pending |
-| AMBI-02 | — | Pending |
-| AMBI-03 | — | Pending |
-| AMBI-04 | — | Pending |
-| AMBI-05 | — | Pending |
-| DEFN-01 | — | Pending |
-| DEFN-02 | — | Pending |
-| DEFN-03 | — | Pending |
-| DEFN-04 | — | Pending |
-| DEFN-05 | — | Pending |
-| DEFN-06 | — | Pending |
-| LANG-01 | — | Pending |
-| LANG-02 | — | Pending |
-| LANG-03 | — | Pending |
-| LANG-04 | — | Pending |
-| LANG-05 | — | Pending |
-| LANG-06 | — | Pending |
-| SIGN-01 | — | Pending |
-| SIGN-02 | — | Pending |
-| SIGN-03 | — | Pending |
-| SIGN-04 | — | Pending |
-| SIGN-05 | — | Pending |
-| SIGN-06 | — | Pending |
-| FOOT-01 | — | Pending |
-| FOOT-02 | — | Pending |
-| FOOT-03 | — | Pending |
+| FOUN-01 | Phase 1 | Pending |
+| FOUN-02 | Phase 1 | Pending |
+| FOUN-03 | Phase 1 | Pending |
+| FOUN-04 | Phase 1 | Pending |
+| FOUN-05 | Phase 1 | Pending |
+| FOUN-06 | Phase 1 | Pending |
+| HERO-01 | Phase 2 | Pending |
+| HERO-02 | Phase 2 | Pending |
+| HERO-03 | Phase 4 | Pending |
+| HERO-04 | Phase 4 | Pending |
+| HERO-05 | Phase 2 | Pending |
+| HERO-06 | Phase 2 | Pending |
+| HERO-07 | Phase 2 | Pending |
+| AMBI-01 | Phase 3 | Pending |
+| AMBI-02 | Phase 3 | Pending |
+| AMBI-03 | Phase 3 | Pending |
+| AMBI-04 | Phase 3 | Pending |
+| AMBI-05 | Phase 4 | Pending |
+| DEFN-01 | Phase 5 | Pending |
+| DEFN-02 | Phase 5 | Pending |
+| DEFN-03 | Phase 5 | Pending |
+| DEFN-04 | Phase 5 | Pending |
+| DEFN-05 | Phase 5 | Pending |
+| DEFN-06 | Phase 5 | Pending |
+| LANG-01 | Phase 6 | Pending |
+| LANG-02 | Phase 6 | Pending |
+| LANG-03 | Phase 6 | Pending |
+| LANG-04 | Phase 6 | Pending |
+| LANG-05 | Phase 6 | Pending |
+| LANG-06 | Phase 6 | Pending |
+| SIGN-01 | Phase 7 | Pending |
+| SIGN-02 | Phase 7 | Pending |
+| SIGN-03 | Phase 7 | Pending |
+| SIGN-04 | Phase 7 | Pending |
+| SIGN-05 | Phase 7 | Pending |
+| SIGN-06 | Phase 7 | Pending |
+| FOOT-01 | Phase 8 | Pending |
+| FOOT-02 | Phase 8 | Pending |
+| FOOT-03 | Phase 8 | Pending |
 
 **Coverage:**
 - v1 requirements: 39 total
-- Mapped to phases: 0
-- Unmapped: 39 ⚠️
+- Mapped to phases: 39
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-06*
-*Last updated: 2026-04-06 after initial definition*
+*Last updated: 2026-04-06 after roadmap creation — all 39 requirements mapped*
