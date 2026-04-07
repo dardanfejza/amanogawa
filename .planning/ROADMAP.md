@@ -111,7 +111,7 @@ Plans:
   4. RLS is enabled on the signups table: the anon key can INSERT but cannot SELECT any rows — verified from the browser SDK (not the SQL editor)
 **Plans**: 2 plans
 Plans:
-- [ ] 07-01-PLAN.md — EmailSignup component (silver styling, magnetic button, focus glow, validation, Supabase insert, language awareness)
+- [x] 07-01-PLAN.md — EmailSignup component (silver styling, magnetic button, focus glow, validation, Supabase insert, language awareness)
 - [ ] 07-02-PLAN.md — Supabase backend setup (signups table, RLS INSERT-only policy, env vars, end-to-end verification)
 **UI hint**: yes
 
@@ -139,5 +139,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 4. Hero Section | 0/TBD | Not started | - |
 | 5. Definition Section | 0/TBD | Not started | - |
 | 6. Language System | 0/TBD | Not started | - |
-| 7. Email Signup & Backend | 0/2 | Not started | - |
+| 7. Email Signup & Backend | 1/2 | In Progress|  |
 | 8. Footer & Polish | 0/TBD | Not started | - |

@@ -52,11 +52,11 @@
 
 ### Email Signup
 
-- [ ] **SIGN-01**: Email input with client-side validation and Supabase backend insert
-- [ ] **SIGN-02**: Duplicate email handling (Supabase 23505 error code → already subscribed)
-- [ ] **SIGN-03**: Success and error states with appropriate messaging
-- [ ] **SIGN-04**: Magnetic button effect — submit button subtly follows cursor on hover
-- [ ] **SIGN-05**: Input focus glow effect (silver/white box-shadow transition)
+- [x] **SIGN-01**: Email input with client-side validation and Supabase backend insert
+- [x] **SIGN-02**: Duplicate email handling (Supabase 23505 error code → already subscribed)
+- [x] **SIGN-03**: Success and error states with appropriate messaging
+- [x] **SIGN-04**: Magnetic button effect — submit button subtly follows cursor on hover
+- [x] **SIGN-05**: Input focus glow effect (silver/white box-shadow transition)
 - [ ] **SIGN-06**: Supabase RLS enabled with INSERT-only policy on signups table
 
 ### Footer & Polish
@@ -130,11 +130,11 @@
 | LANG-04 | Phase 6 | Pending |
 | LANG-05 | Phase 6 | Pending |
 | LANG-06 | Phase 6 | Pending |
-| SIGN-01 | Phase 7 | Pending |
-| SIGN-02 | Phase 7 | Pending |
-| SIGN-03 | Phase 7 | Pending |
-| SIGN-04 | Phase 7 | Pending |
-| SIGN-05 | Phase 7 | Pending |
+| SIGN-01 | Phase 7 | Complete |
+| SIGN-02 | Phase 7 | Complete |
+| SIGN-03 | Phase 7 | Complete |
+| SIGN-04 | Phase 7 | Complete |
+| SIGN-05 | Phase 7 | Complete |
 | SIGN-06 | Phase 7 | Pending |
 | FOOT-01 | Phase 8 | Pending |
 | FOOT-02 | Phase 8 | Pending |
