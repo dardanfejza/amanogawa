@@ -125,8 +125,8 @@ Plans:
   3. Enabling "Reduce motion" in the OS accessibility settings stops the canvas animations, Motion entrance effects, and marquee scroll — the page remains readable without them
 **Plans**: 2 plans
 Plans:
-- [ ] 08-01-PLAN.md — Marquee and Footer components wired into page.tsx
-- [ ] 08-02-PLAN.md — prefers-reduced-motion audit across all animated components
+- [x] 08-01-PLAN.md — Marquee and Footer components wired into page.tsx
+- [x] 08-02-PLAN.md — prefers-reduced-motion audit across all animated components
 **UI hint**: yes
 
 ## Progress
@@ -143,4 +143,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 5. Definition Section | 0/TBD | Not started | - |
 | 6. Language System | 0/TBD | Not started | - |
 | 7. Email Signup & Backend | 2/2 | Complete   | 2026-04-07 |
-| 8. Footer & Polish | 0/2 | Not started | - |
+| 8. Footer & Polish | 2/2 | Complete | 2026-04-07 |
