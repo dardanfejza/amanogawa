@@ -215,4 +215,8 @@ body::after {
   .nebula-glow {
     opacity: 0.5;
   }
+
+  .marquee-track {
+    animation-play-state: paused !important;
+  }
 }

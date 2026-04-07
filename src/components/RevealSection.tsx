@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 interface RevealSectionProps {
   children: ReactNode;
@@ -9,6 +9,12 @@ interface RevealSectionProps {
 }
 
 export default function RevealSection({ children, className }: RevealSectionProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
