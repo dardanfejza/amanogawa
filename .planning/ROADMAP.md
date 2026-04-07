@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 4: Hero Section** - Motion entrance animations, scroll indicator, and scroll-triggered section reveals
 - [ ] **Phase 5: Definition Section** - Dictionary layout, letter-stagger reveal, typewriter effect, and etymology line
 - [ ] **Phase 6: Language System** - 50+ language picker, localStorage persistence, CustomEvent bus, and RTL support
-- [ ] **Phase 7: Email Signup & Backend** - Supabase insert, duplicate handling, magnetic button, and RLS policy
+- [x] **Phase 7: Email Signup & Backend** - Supabase insert, duplicate handling, magnetic button, and RLS policy (completed 2026-04-07)
 - [ ] **Phase 8: Footer & Polish** - Marquee strip, footer, prefers-reduced-motion audit
 
 ## Phase Details
@@ -112,7 +112,7 @@ Plans:
 **Plans**: 2 plans
 Plans:
 - [x] 07-01-PLAN.md — EmailSignup component (silver styling, magnetic button, focus glow, validation, Supabase insert, language awareness)
-- [ ] 07-02-PLAN.md — Supabase backend setup (signups table, RLS INSERT-only policy, env vars, end-to-end verification)
+- [x] 07-02-PLAN.md — Supabase backend setup (signups table, RLS INSERT-only policy, env vars, end-to-end verification)
 **UI hint**: yes
 
 ### Phase 8: Footer & Polish
@@ -139,5 +139,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 4. Hero Section | 0/TBD | Not started | - |
 | 5. Definition Section | 0/TBD | Not started | - |
 | 6. Language System | 0/TBD | Not started | - |
-| 7. Email Signup & Backend | 1/2 | In Progress|  |
+| 7. Email Signup & Backend | 2/2 | Complete   | 2026-04-07 |
 | 8. Footer & Polish | 0/TBD | Not started | - |

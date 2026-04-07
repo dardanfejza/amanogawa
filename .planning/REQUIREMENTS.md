@@ -57,7 +57,7 @@
 - [x] **SIGN-03**: Success and error states with appropriate messaging
 - [x] **SIGN-04**: Magnetic button effect — submit button subtly follows cursor on hover
 - [x] **SIGN-05**: Input focus glow effect (silver/white box-shadow transition)
-- [ ] **SIGN-06**: Supabase RLS enabled with INSERT-only policy on signups table
+- [x] **SIGN-06**: Supabase RLS enabled with INSERT-only policy on signups table
 
 ### Footer & Polish
 
@@ -135,7 +135,7 @@
 | SIGN-03 | Phase 7 | Complete |
 | SIGN-04 | Phase 7 | Complete |
 | SIGN-05 | Phase 7 | Complete |
-| SIGN-06 | Phase 7 | Pending |
+| SIGN-06 | Phase 7 | Complete |
 | FOOT-01 | Phase 8 | Pending |
 | FOOT-02 | Phase 8 | Pending |
 | FOOT-03 | Phase 8 | Pending |
