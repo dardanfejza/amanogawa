@@ -6,6 +6,8 @@ import Hero from "@/components/Hero";
 import RevealSection from "@/components/RevealSection";
 import Definition from "@/components/Definition";
 import EmailSignup from "@/components/EmailSignup";
+import Marquee from "@/components/Marquee";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -45,14 +47,11 @@ export default function Home() {
           <EmailSignup />
         </RevealSection>
 
-        {/* Footer placeholder */}
-        <RevealSection>
-          <footer className="py-8 md:py-12 px-4 text-center border-t border-silver/10">
-            <p className="font-body text-sm text-text-secondary">
-              &copy; {new Date().getFullYear()} Amanogawa
-            </p>
-          </footer>
-        </RevealSection>
+        {/* Marquee strip — thematic text, language-aware */}
+        <Marquee />
+
+        {/* Footer */}
+        <Footer />
       </main>
     </>
   );

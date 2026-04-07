@@ -198,6 +198,12 @@ body::after {
   animation: pulse-silver 3s ease-in-out infinite;
 }
 
+/* Marquee scroll */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
