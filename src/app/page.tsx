@@ -5,6 +5,7 @@ import Spotlight from "@/components/Spotlight";
 import Hero from "@/components/Hero";
 import RevealSection from "@/components/RevealSection";
 import Definition from "@/components/Definition";
+import EmailSignup from "@/components/EmailSignup";
 
 export default function Home() {
   return (
@@ -39,16 +40,9 @@ export default function Home() {
         {/* Divider */}
         <div className="w-16 h-px bg-gradient-to-r from-transparent via-silver/30 to-transparent mx-auto" />
 
-        {/* Signup placeholder */}
+        {/* Email signup section */}
         <RevealSection>
-          <section className="py-16 md:py-24 px-4 max-w-md mx-auto text-center">
-            <h2 className="font-display text-2xl md:text-3xl text-foreground mb-4">
-              Stay Connected
-            </h2>
-            <p className="font-body text-base text-text-secondary mb-6">
-              Email signup section — coming in Phase 7.
-            </p>
-          </section>
+          <EmailSignup />
         </RevealSection>
 
         {/* Footer placeholder */}
