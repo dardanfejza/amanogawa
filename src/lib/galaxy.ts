@@ -6,7 +6,7 @@ export const SPIRAL_B = 0.3; // winding tightness
 export const NUM_MAJOR_ARMS = 2;
 export const NUM_MINOR_ARMS = 2;
 export const MINOR_ARM_DENSITY = 0.4; // minor arms get 40% the star count
-export const GALAXY_RADIUS = 0.55; // max radius (slightly > 0.5 to fill viewport)
+export const GALAXY_RADIUS = 0.72; // max radius — ~30% extends beyond viewport for immersion
 
 // Scroll-driven inclination: camera angle changes as user scrolls
 export const INCL_START_DEG = 55; // scrollY = 0 (angled oval)
