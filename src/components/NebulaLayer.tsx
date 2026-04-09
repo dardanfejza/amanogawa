@@ -164,7 +164,7 @@ function generateGasParticles(isMobile: boolean): GasParticle[] {
 
     // Cull using widest projection
     const { x, y } = galaxyToScreenCull(gx, gy);
-    if (x < -0.2 || x > 1.2 || y < -0.2 || y > 1.2) continue;
+    if (x < -0.5 || x > 1.5 || y < -0.5 || y > 1.5) continue;
 
     const distFromArm = Math.abs(perpOffset) / Math.max(scatter, 0.001);
     const densityFalloff = Math.max(0, 1 - distFromArm * 0.8);
@@ -275,6 +275,11 @@ export default function NebulaLayer() {
       const cosIncl = getCosIncl(scrollY);
       const scale = Math.max(w, h) / 1920;
 
+      // Uniform scale — preserves galaxy proportions on any aspect ratio
+      const uScale = Math.min(w, h);
+      const offsetX = w / 2;
+      const offsetY = h / 2;
+
       ctx!.clearRect(0, 0, w, h);
 
       // ── Additive blending ─────────────────────────────────
@@ -291,8 +296,8 @@ export default function NebulaLayer() {
         const nx = 0.5 + p.gx * COS_ORIENT - py * SIN_ORIENT;
         const ny = 0.5 + p.gx * SIN_ORIENT + py * COS_ORIENT;
 
-        const cx = nx * w;
-        const cy = ny * h;
+        const cx = offsetX + (nx - 0.5) * uScale;
+        const cy = offsetY + (ny - 0.5) * uScale;
         const rad = Math.max(15, p.radius * scale);
 
         ctx!.globalAlpha = p.alpha;
@@ -303,8 +308,8 @@ export default function NebulaLayer() {
       const cores = coresRef.current;
       for (let i = 0; i < cores.length; i++) {
         const c = cores[i];
-        const cx = c.x * w;
-        const cy = c.y * h;
+        const cx = w / 2;
+        const cy = h / 2;
         const rad = Math.max(40, c.radius * scale);
         const [ccr, ccg, ccb] = c.color;
 

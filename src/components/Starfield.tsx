@@ -65,8 +65,9 @@ const OMEGA_SOFTENING = 0.03; // prevents division by zero at r=0
 const MAX_TILT_DEG = 5;
 const TILT_LERP = 0.06;
 
-// Frame budget — cap delta instead of skipping
-const MAX_DELTA_MS = 32;
+// Safety cap for elapsed accumulator — prevents jumps from browser throttling.
+// Visibility API resets lastTimeRef on tab return, so this is a secondary guard.
+const MAX_ELAPSED_DELTA_MS = 500;
 
 // Resize debounce
 const RESIZE_DEBOUNCE_MS = 150;
@@ -249,7 +250,7 @@ function generateStars(isMobile: boolean): GeneratedStars {
     const gy = galaxyR * Math.sin(galaxyTheta);
     const { x, y } = galaxyToScreen(gx, gy);
 
-    if (x < -0.15 || x > 1.15 || y < -0.15 || y > 1.15) continue;
+    if (x < -0.5 || x > 1.5 || y < -0.5 || y > 1.5) continue;
 
     const rawDepth =
       BULGE_DEPTH_CENTER +
@@ -328,7 +329,7 @@ function generateStars(isMobile: boolean): GeneratedStars {
     const galaxyTheta = Math.atan2(gy, gx);
 
     const { x, y } = galaxyToScreen(gx, gy);
-    if (x < -0.15 || x > 1.15 || y < -0.15 || y > 1.15) continue;
+    if (x < -0.5 || x > 1.5 || y < -0.5 || y > 1.5) continue;
 
     const rawDepth = seededRandom(seed + SEED.DEPTH);
     const depth = r(triangularSample(rawDepth, 0.0, 1.0, ARM_DEPTH_MODE), 4);
@@ -373,7 +374,7 @@ function generateStars(isMobile: boolean): GeneratedStars {
     const gy = galaxyR * Math.sin(galaxyTheta);
     const { x, y } = galaxyToScreen(gx, gy);
 
-    if (x < -0.15 || x > 1.15 || y < -0.15 || y > 1.15) continue;
+    if (x < -0.5 || x > 1.5 || y < -0.5 || y > 1.5) continue;
 
     const depth = r(
       Math.pow(seededRandom(seed + SEED.DEPTH), DISK_DEPTH_EXPONENT),
@@ -569,6 +570,13 @@ export default function Starfield() {
     }
     window.addEventListener("scroll", handleScroll, { passive: true });
 
+    // ── Touch tracking (for idle detection on mobile) ──────
+    function handleTouchActivity() {
+      markActive();
+    }
+    window.addEventListener("touchstart", handleTouchActivity, { passive: true });
+    window.addEventListener("touchmove", handleTouchActivity, { passive: true });
+
     // ── Canvas sizing (DPR-aware) ───────────────────────────
     let resizeTimeout: ReturnType<typeof setTimeout>;
 
@@ -629,9 +637,6 @@ export default function Starfield() {
       const rawDelta = timestamp - lastTimeRef.current;
       lastTimeRef.current = timestamp;
 
-      const delta = Math.min(rawDelta, MAX_DELTA_MS);
-      const deltaSec = delta / 1000;
-
       const { w, h } = sizeRef.current;
       if (w === 0 || h === 0) {
         rafRef.current = requestAnimationFrame(draw);
@@ -641,7 +646,7 @@ export default function Starfield() {
       ctx!.clearRect(0, 0, w, h);
 
       if (!prefersReducedMotion) {
-        elapsedRef.current += deltaSec;
+        elapsedRef.current += Math.min(rawDelta, MAX_ELAPSED_DELTA_MS) / 1000;
       }
       const elapsed = elapsedRef.current;
 
@@ -649,6 +654,11 @@ export default function Starfield() {
       const scrollY = window.scrollY;
       const cosIncl = getCosIncl(scrollY); // dynamic inclination from scroll
       const stars = starsRef.current;
+
+      // Uniform scale — preserves galaxy proportions on any aspect ratio
+      const uScale = Math.min(w, h);
+      const offsetX = w / 2;
+      const offsetY = h / 2;
 
       // ── Update tilt (desktop only) ──────────────────────
       if (!isTouchRef.current && !prefersReducedMotion) {
@@ -750,8 +760,8 @@ export default function Starfield() {
         const projX = 0.5 + gx * COS_ORIENT - py * SIN_ORIENT;
         const projY = 0.5 + gx * SIN_ORIENT + py * COS_ORIENT;
 
-        const sx = projX * w;
-        const sy = projY * h;
+        const sx = offsetX + (projX - 0.5) * uScale;
+        const sy = offsetY + (projY - 0.5) * uScale;
 
         // Twinkle via LUT (no per-star Math.sin)
         let twinkle: number;
@@ -827,6 +837,8 @@ export default function Starfield() {
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener("mousemove", handleMouse);
       window.removeEventListener("touchstart", handleTouch);
+      window.removeEventListener("touchstart", handleTouchActivity);
+      window.removeEventListener("touchmove", handleTouchActivity);
       window.removeEventListener("scroll", handleScroll);
       if (onScroll) window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibilityChange);
