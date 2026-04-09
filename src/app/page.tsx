@@ -1,7 +1,4 @@
-import Starfield from "@/components/Starfield";
-import Particles from "@/components/Particles";
-import Constellations from "@/components/Constellations";
-import Spotlight from "@/components/Spotlight";
+import GalaxyScene from "@/components/GalaxyScene";
 import Hero from "@/components/Hero";
 import RevealSection from "@/components/RevealSection";
 import Definition from "@/components/Definition";
@@ -12,20 +9,8 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
-      {/* Nebula glow — CSS radial gradient behind canvas */}
-      <div className="nebula-glow" aria-hidden="true" />
-
-      {/* Floating particle orbs — CSS-animated, z-0, behind starfield */}
-      <Particles />
-
-      {/* Generative starfield — Canvas 2D, fixed behind all content */}
-      <Starfield />
-
-      {/* Constellation lines — Canvas 2D, cursor-reveal on desktop */}
-      <Constellations />
-
-      {/* Cursor spotlight — CSS radial gradient, desktop only */}
-      <Spotlight />
+      {/* Background layers — all canvas/CSS effects with debug toggles */}
+      <GalaxyScene />
 
       <main className="relative z-10">
         {/* Hero section — entrance animation + scroll indicator */}
