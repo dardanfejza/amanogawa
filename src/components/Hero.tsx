@@ -13,15 +13,9 @@ export default function Hero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={shouldReduceMotion ? { duration: 0 } : { duration: 1.2, ease: "easeOut" }}
       >
-        <h1 className="font-display text-4xl md:text-6xl lg:text-8xl text-foreground tracking-tight text-center">
+        <h1 className="font-display text-4xl md:text-6xl lg:text-8xl text-foreground tracking-tight text-center text-glow-rp">
           天の川
         </h1>
-        <p className="mt-4 font-display text-lg md:text-xl text-silver italic text-center">
-          amanogawa
-        </p>
-        <p className="mt-2 font-body text-sm text-text-secondary text-center">
-          the river of heaven
-        </p>
       </motion.div>
 
       <ScrollIndicator />

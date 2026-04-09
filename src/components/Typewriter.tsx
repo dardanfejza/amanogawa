@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 
 interface TypewriterProps {
   text: string;
@@ -11,54 +11,84 @@ interface TypewriterProps {
 
 export default function Typewriter({
   text,
-  speed = 18,
+  speed = 6,
   className,
   prefix,
 }: TypewriterProps) {
-  const [displayed, setDisplayed] = useState("");
-  const [started, setStarted] = useState(false);
-  const ref = useRef<HTMLParagraphElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const textNodeRef = useRef<HTMLSpanElement>(null);
+  const cursorRef = useRef<HTMLSpanElement>(null);
+  const indexRef = useRef(0);
+  const startedRef = useRef(false);
+  const rafRef = useRef(0);
+  const lastTickRef = useRef(0);
 
+  const tick = useCallback(
+    (timestamp: number) => {
+      if (indexRef.current >= text.length) {
+        // Done typing — hide cursor
+        if (cursorRef.current) cursorRef.current.style.display = "none";
+        return;
+      }
+
+      if (timestamp - lastTickRef.current >= speed) {
+        lastTickRef.current = timestamp;
+        indexRef.current++;
+        if (textNodeRef.current) {
+          textNodeRef.current.textContent = text.slice(0, indexRef.current);
+        }
+      }
+
+      rafRef.current = requestAnimationFrame(tick);
+    },
+    [text, speed],
+  );
+
+  // Start typing when element enters viewport
   useEffect(() => {
-    if (!ref.current) return;
+    const el = wrapperRef.current;
+    if (!el) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setStarted(true);
+        if (entry.isIntersecting && !startedRef.current) {
+          startedRef.current = true;
           observer.disconnect();
+          if (cursorRef.current) cursorRef.current.style.display = "";
+          lastTickRef.current = performance.now();
+          rafRef.current = requestAnimationFrame(tick);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+    observer.observe(el);
 
-  useEffect(() => {
-    if (!started) return;
-    if (displayed.length >= text.length) return;
-
-    const timeout = setTimeout(() => {
-      setDisplayed(text.slice(0, displayed.length + 1));
-    }, speed);
-
-    return () => clearTimeout(timeout);
-  }, [started, displayed, text, speed]);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafRef.current);
+    };
+  }, [tick]);
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={wrapperRef} className="relative">
       {/* Invisible full text to reserve height */}
-      <p className={className} aria-hidden="true" style={{ visibility: "hidden" }}>
+      <p
+        className={className}
+        aria-hidden="true"
+        style={{ visibility: "hidden" }}
+      >
         {prefix}
         {text}
       </p>
-      {/* Visible typewriter overlay */}
+      {/* Visible typewriter overlay — direct DOM mutation, no React re-renders */}
       <p className={`${className} absolute inset-0`}>
         {prefix}
-        {started ? displayed : "\u00A0"}
-        {started && displayed.length < text.length && (
-          <span className="inline-block w-[2px] h-[1em] bg-silver/60 align-middle ml-0.5 animate-pulse" />
-        )}
+        <span ref={textNodeRef} />
+        <span
+          ref={cursorRef}
+          className="inline-block w-[2px] h-[1em] bg-silver/60 align-middle ml-0.5 animate-pulse"
+          style={{ display: "none" }}
+        />
       </p>
     </div>
   );

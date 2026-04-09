@@ -31,6 +31,15 @@ body {
   overflow-x: hidden;
 }
 
+/* Text halo — red/purple glow, applied only to titles over galaxy (not all text) */
+.text-glow-rp {
+  text-shadow:
+    0 0 6px rgba(180, 50, 100, 0.9),
+    0 0 14px rgba(150, 40, 120, 0.6),
+    0 0 30px rgba(120, 30, 140, 0.3),
+    0 0 60px rgba(100, 20, 160, 0.15);
+}
+
 /* Shimmer animation — silver variant */
 @keyframes shimmer {
   0% {
@@ -79,7 +88,14 @@ body::before {
   opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  animation: grain 0.5s steps(4) infinite;
+  will-change: transform;
+  animation: grain 1s steps(4) infinite;
+}
+
+@media (max-width: 768px) {
+  body::before {
+    animation: none;
+  }
 }
 
 @keyframes grain {
@@ -127,7 +143,7 @@ body::after {
   outline-offset: 2px;
 }
 
-/* Nebula glow — subtle radial gradient along the Milky Way band diagonal */
+/* Nebula glow — warm center + cool outer, matching spiral galaxy color gradient */
 .nebula-glow {
   position: fixed;
   inset: 0;
@@ -135,19 +151,15 @@ body::after {
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 80% 40% at 30% 70%,
-      rgba(192, 192, 220, 0.03) 0%,
+      ellipse 40% 20% at 50% 50%,
+      rgba(240, 200, 170, 0.05) 0%,
+      rgba(220, 190, 180, 0.02) 40%,
       transparent 70%
     ),
     radial-gradient(
-      ellipse 80% 40% at 70% 30%,
-      rgba(192, 192, 220, 0.03) 0%,
+      ellipse 70% 35% at 50% 50%,
+      rgba(160, 150, 210, 0.02) 0%,
       transparent 70%
-    ),
-    radial-gradient(
-      ellipse 60% 30% at 50% 50%,
-      rgba(200, 200, 230, 0.02) 0%,
-      transparent 60%
     );
 }
 

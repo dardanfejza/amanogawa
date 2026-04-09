@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { translations, type Translation } from "@/data/translations";
-import Typewriter from "./Typewriter";
+
 
 const STORAGE_KEY = "amanogawa-lang";
 
@@ -116,7 +116,7 @@ export default function Definition() {
         >
           {/* Word — letter-by-letter reveal with spring stagger */}
           <h2
-            className={`font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight ${titleRevealed ? "text-shimmer" : "text-foreground"}`}
+            className={`font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-glow-rp ${titleRevealed ? "text-shimmer" : "text-foreground"}`}
           >
             {titleRevealed
               ? titleWord
@@ -146,7 +146,7 @@ export default function Definition() {
           {/* Pronunciation + part of speech */}
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mt-3">
             <span className="text-text-secondary font-body text-base sm:text-lg cursor-default">
-              /\u02CCɑ\u02D0m\u0251\u02D0no\u02D0\u02C8\u0261\u0251\u02D0w\u0251\u02D0/
+              /ˌɑːmɑːnoːˈɡɑːwɑː/
             </span>
             <span className="text-silver/60 font-display italic text-base sm:text-lg cursor-default">
               noun
@@ -168,17 +168,9 @@ export default function Definition() {
               transition={{ duration: 0.4, ease: "easeInOut" }}
               dir={displayDir}
             >
-              {!hasInteracted && !lang ? (
-                <Typewriter
-                  text={displayText}
-                  speed={18}
-                  className="font-display text-xl sm:text-2xl md:text-3xl leading-relaxed text-foreground/90"
-                />
-              ) : (
-                <p className="font-display text-xl sm:text-2xl md:text-3xl leading-relaxed text-foreground/90">
-                  {displayText}
-                </p>
-              )}
+              <p className="font-display text-xl sm:text-2xl md:text-3xl leading-relaxed text-foreground/90">
+                {displayText}
+              </p>
             </motion.div>
           </AnimatePresence>
 
