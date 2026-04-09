@@ -275,8 +275,8 @@ export default function NebulaLayer() {
       const cosIncl = getCosIncl(scrollY);
       const scale = Math.max(w, h) / 1920;
 
-      // Uniform scale — preserves galaxy proportions on any aspect ratio
-      const uScale = Math.min(w, h);
+      // Diagonal-based scale — ensures galaxy extends beyond all edges
+      const uScale = Math.hypot(w, h) * 0.7;
       const offsetX = w / 2;
       const offsetY = h / 2;
 

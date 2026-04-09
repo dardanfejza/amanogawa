@@ -12,7 +12,7 @@ export default function Home() {
       {/* Background layers — all canvas/CSS effects with debug toggles */}
       <GalaxyScene />
 
-      <main className="relative z-10">
+      <main className="relative z-10 text-glow-soft">
         {/* Hero section — entrance animation + scroll indicator */}
         <Hero />
 

@@ -655,8 +655,9 @@ export default function Starfield() {
       const cosIncl = getCosIncl(scrollY); // dynamic inclination from scroll
       const stars = starsRef.current;
 
-      // Uniform scale — preserves galaxy proportions on any aspect ratio
-      const uScale = Math.min(w, h);
+      // Diagonal-based scale — ensures galaxy extends beyond all edges
+      // on both landscape and portrait viewports for immersive feel
+      const uScale = Math.hypot(w, h) * 0.7;
       const offsetX = w / 2;
       const offsetY = h / 2;
 

@@ -68,6 +68,14 @@ body {
   animation: shimmer 4s ease-in-out infinite;
 }
 
+/* Text glow — soft celestial shadow for readability on starry backgrounds */
+.text-glow-soft {
+  text-shadow:
+    0 0 8px rgba(6, 6, 12, 0.9),
+    0 0 20px rgba(6, 6, 12, 0.5),
+    0 0 40px rgba(192, 192, 208, 0.06);
+}
+
 /* Text glow — silver variant */
 .text-glow {
   text-shadow: 0 0 0 transparent;
